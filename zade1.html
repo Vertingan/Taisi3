@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Liczenie znaków w textarea</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        textarea {
+            width: 400px;
+            height: 150px;
+        }
+        input[type="text"] {
+            width: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formularz z licznikiem znaków</h2>
+
+<label for="tekst">Wprowadź tekst (max 200 znaków):</label>
+<textarea id="tekst" maxlength="200" oninput="liczZnaki()"></textarea>
+
+<label for="liczba">Liczba znaków:</label>
+<input type="text" id="liczba" readonly value="0">
+
+<script>
+function liczZnaki() {
+    const textarea = document.getElementById("tekst");
+    const licznik = document.getElementById("liczba");
+
+    const dlugosc = textarea.value.length;
+
+    licznik.value = dlugosc;
+}
+</script>
+
+</body>
+</html>

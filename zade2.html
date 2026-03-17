@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Prosty kalkulator</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100px;
+            padding: 5px;
+            margin: 5px;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+        }
+        .wynik {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Prosty kalkulator</h2>
+
+<form id="kalkulator">
+    <input type="number" id="liczba1" placeholder="Liczba 1">
+    <input type="number" id="liczba2" placeholder="Liczba 2"><br>
+
+    <button type="button" onclick="dodaj()">+</button>
+    <button type="button" onclick="odejmij()">-</button>
+    <button type="button" onclick="mnoz()">×</button>
+    <button type="button" onclick="dziel()">÷</button>
+    <button type="button" onclick="kasuj()">C</button>
+</form>
+
+<div class="wynik" id="wynik">Wynik: </div>
+
+<script>
+function pobierzLiczby() {
+    const l1 = parseFloat(document.getElementById("liczba1").value);
+    const l2 = parseFloat(document.getElementById("liczba2").value);
+    return [l1, l2];
+}
+
+function dodaj() {
+    const [l1, l2] = pobierzLiczby();
+    if(isNaN(l1) || isNaN(l2)) {
+        pokazBlad();
+        return;
+    }
+    document.getElementById("wynik").innerText = "Wynik: " + (l1 + l2);
+}
+
+function odejmij() {
+    const [l1, l2] = pobierzLiczby();
+    if(isNaN(l1) || isNaN(l2)) {
+        pokazBlad();
+        return;
+    }
+    document.getElementById("wynik").innerText = "Wynik: " + (l1 - l2);
+}
+
+function mnoz() {
+    const [l1, l2] = pobierzLiczby();
+    if(isNaN(l1) || isNaN(l2)) {
+        pokazBlad();
+        return;
+    }
+    document.getElementById("wynik").innerText = "Wynik: " + (l1 * l2);
+}
+
+function dziel() {
+    const [l1, l2] = pobierzLiczby();
+    if(isNaN(l1) || isNaN(l2)) {
+        pokazBlad();
+        return;
+    }
+    if(l2 === 0) {
+        document.getElementById("wynik").innerText = "Błąd: nie dziel przez 0!";
+        return;
+    }
+    document.getElementById("wynik").innerText = "Wynik: " + (l1 / l2);
+}
+
+function kasuj() {
+    document.getElementById("liczba1").value = "";
+    document.getElementById("liczba2").value = "";
+    document.getElementById("wynik").innerText = "Wynik: ";
+}
+
+function pokazBlad() {
+    document.getElementById("wynik").innerText = "Proszę wpisać obie liczby!";
+}
+</script>
+
+</body>
+</html>

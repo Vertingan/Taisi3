@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadanie 2</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        .wynik {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #333;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formularz ucznia</h2>
+
+<form id="formularz">
+    <label>Imię i nazwisko:</label><br>
+    <input type="text" id="imieNazwisko" required><br><br>
+
+    <label>Wiek:</label><br>
+    <input type="number" id="wiek" required><br><br>
+
+    <button type="button" onclick="wyswietlDane()">Wykonaj</button>
+</form>
+
+<div id="wynik" class="wynik"></div>
+
+<script>
+function wyswietlDane() {
+    const imieNazwisko = document.getElementById("imieNazwisko").value;
+    const wiek = document.getElementById("wiek").value;
+
+    const wynikDiv = document.getElementById("wynik");
+
+    if(imieNazwisko === "" || wiek === "") {
+        wynikDiv.innerHTML = "Proszę wypełnić wszystkie pola!";
+    } else {
+        wynikDiv.innerHTML = `
+            <h3>Wprowadzone dane:</h3>
+            Imię i nazwisko: ${imieNazwisko} <br>
+            Wiek: ${wiek}
+        `;
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zad 4</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        input {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .wynik {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #333;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formularz ucznia</h2>
+
+<form id="formularz">
+    <label>Imię i nazwisko:</label>
+    <input type="text" id="imieNazwisko">
+    <div id="bladImie" class="error"></div>
+
+    <label>Wiek:</label>
+    <input type="number" id="wiek">
+    <div id="bladWiek" class="error"></div>
+
+    <label>E-mail:</label>
+    <input type="email" id="mail">
+    <div id="bladMail" class="error"></div>
+
+    <button type="button" onclick="wyswietlDane()">Wyświetl dane</button>
+</form>
+
+<div id="wynik" class="wynik"></div>
+
+<script>
+function wyswietlDane() {
+    const imieNazwisko = document.getElementById("imieNazwisko").value.trim();
+    const wiek = document.getElementById("wiek").value.trim();
+    const mail = document.getElementById("mail").value.trim();
+
+    const bladImie = document.getElementById("bladImie");
+    const bladWiek = document.getElementById("bladWiek");
+    const bladMail = document.getElementById("bladMail");
+    const wynikDiv = document.getElementById("wynik");
+
+    bladImie.textContent = "";
+    bladWiek.textContent = "";
+    bladMail.textContent = "";
+    wynikDiv.innerHTML = "";
+
+    let valid = true;
+
+    if(imieNazwisko === "") {
+        bladImie.textContent = "Pole imię i nazwisko nie może być puste!";
+        valid = false;
+    }
+
+    if(wiek === "") {
+        bladWiek.textContent = "Pole wiek nie może być puste!";
+        valid = false;
+    } else if(isNaN(wiek) || wiek <= 0) {
+        bladWiek.textContent = "Podaj poprawny wiek!";
+        valid = false;
+    }
+
+    if(mail === "") {
+        bladMail.textContent = "Pole email nie może być puste!";
+        valid = false;
+    } else if(!mail.includes("@")) {
+        bladMail.textContent = "Nieprawidłowy format emaila!";
+        valid = false;
+    }
+
+    if(valid) {
+        wynikDiv.innerHTML = `
+            <h3>Wprowadzone dane:</h3>
+            Imię i nazwisko: ${imieNazwisko} <br>
+            Wiek: ${wiek} <br>
+            E-mail: ${mail}
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
